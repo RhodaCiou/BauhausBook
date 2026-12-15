@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>頁間書屋</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2621;--muted:#756b5f;--accent:#9c3d27;--green:#2f4a3c;--line:#ddd3c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+h1,h2,h3,.logo{font-family:"Noto Serif TC","Songti TC",PMingLiU,serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:700}
+.links{display:flex;gap:18px;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 16px}
+button:hover,button.on{background:var(--ink);color:var(--bg)}
+.hero{background:var(--green);color:#f6f1e7;padding:80px 0}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.35}
+.hero p{max-width:480px;margin:16px 0 28px;opacity:.85}
+.cta{display:inline-block;background:var(--accent);padding:10px 28px;border-radius:999px}
+section{padding:56px 0}
+h2{font-size:1.8rem;margin-bottom:20px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+input{font:inherit;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:0}
+.tools input{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+.cover{width:62%;aspect-ratio:2/3;margin:0 auto 16px;border-radius:2px 6px 6px 2px;color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:1.3rem;letter-spacing:.2em;box-shadow:inset 6px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.18)}
+.card small{color:var(--muted)}
+.card p{font-size:.9rem;margin:8px 0 14px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:700;color:var(--accent)}
+.events li{list-style:none;display:flex;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.events time{font-size:1.4rem;font-weight:700;color:var(--accent);min-width:70px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+footer{background:var(--ink);color:#e9e1d2;padding:32px 0;font-size:.9rem}
+aside{position:fixed;top:0;right:0;height:100%;width:min(340px,100%);background:var(--card);box-shadow:-6px 0 30px rgba(0,0,0,.2);padding:24px;z-index:10;transform:translateX(110%);transition:.3s;overflow:auto;visibility:hidden}
+aside.open{transform:none;visibility:visible}
+aside .row{border-bottom:1px solid var(--line);padding:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">頁間書屋</a>
+    <div class="links">
+      <a href="#books">選書</a><a href="#events">活動</a><a href="#visit">來訪</a>
+      <button id="openCart">書籃 <span id="count">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>在書頁之間，<br>找一個安靜的下午</h1>
+    <p>我們是一間小小的獨立書店，用心挑選文學、生活、藝術與童書。歡迎進來坐坐。</p>
+    <a class="cta" href="#books">逛逛本月選書</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="books">
+    <h2>本月選書</h2>
+    <div class="tools">
+      <div id="filters" class="tools" style="margin:0"></div>
+      <input id="search" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="events">
+    <h2>近期活動</h2>
+    <ul class="events">
+      <li><time>12/12</time><div><h3>週六讀書會：冬日散文</h3><small>14:00–16:00・名額 12 人</small></div></li>
+      <li><time>12/19</time><div><h3>親子故事時間</h3><small>10:30–11:30・免費參加</small></div></li>
+      <li><time>12/26</time><div><h3>手工書裝幀工作坊</h3><small>13:30–17:00・材料費 NT$600</small></div></li>
+    </ul>
+  </section>
+
+  <section id="visit" class="info">
+    <div>
+      <h2>營業資訊</h2>
+      <p>週二至週日 11:00–20:00（週一公休）<br>地址：（請填入店址）<br>電話：（請填入電話）<br>Email：hello@example.com</p>
+    </div>
+    <div>
+      <h2>書店通訊</h2>
+      <p>每月一封信，分享新書與活動。</p>
+      <form id="sub" class="tools" style="margin-top:12px">
+        <input type="email" required placeholder="你的 Email" aria-label="你的 Email">
+        <button>訂閱</button>
+      </form>
+      <p id="msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 頁間書屋・本頁為示範網站</div></footer>
+
+<aside id="cart" aria-label="書籃">
+  <div class="row"><h2 style="margin:0">你的書籃</h2><button id="closeCart">關閉</button></div>
+  <div id="items"></div>
+  <h3 style="margin-top:20px">合計 <span class="price" id="total"></span></h3>
+</aside>
+
+<script>
+const books=[
+ ["海風寄來的信","林予安","文學",360,"#31587a","一座港邊小鎮，三代人沒說出口的話。"],
+ ["巷口的第七盞燈","陳牧之","文學",320,"#5a3e6b","十二篇關於城市夜晚的短篇故事。"],
+ ["慢火廚房","許青禾","生活",420,"#9c5a27","跟著節氣做菜，重新認識日常滋味。"],
+ ["陽台上的小森林","周以晴","生活",380,"#3f6b45","給租屋族的植栽入門指南。"],
+ ["看見顏色","黃知遠","藝術",480,"#9c3d27","從一抹藍開始，練習觀察世界。"],
+ ["紙上建築","吳承光","藝術",550,"#4a4a4a","用線條與摺紙理解空間之美。"],
+ ["小雲朵找朋友","蔡米米","童書",280,"#3b82a0","一朵害羞的雲，學著說出「你好」。"],
+ ["月亮麵包店","何小滿","童書",300,"#b07d1e","只在滿月夜晚開門的神奇麵包店。"]
+];
+const $=id=>document.getElementById(id);
+const cart={};
+let cat="全部";
+
+function render(){
+  const q=$("search").value.trim();
+  const list=books.map((b,i)=>[b,i]).filter(([b])=>(cat==="全部"||b[2]===cat)&&(b[0]+b[1]).includes(q));
+  $("grid").innerHTML=list.map(([[t,a,c,p,color,d],i])=>`
+    <article class="card">
+      <div class="cover" style="background:${color}">${t}</div>
+      <h3>${t}</h3><small>${a}・${c}</small><p>${d}</p>
+      <div class="row"><span class="price">NT$${p}</span><button data-add="${i}">加入書籃</button></div>
+    </article>`).join("")||"<p>找不到符合的書，換個關鍵字試試。</p>";
+}
+
+function renderCart(){
+  const e=Object.entries(cart);
+  $("count").textContent=e.reduce((s,[,n])=>s+n,0);
+  $("total").textContent="NT$"+e.reduce((s,[i,n])=>s+books[i][3]*n,0);
+  $("items").innerHTML=e.map(([i,n])=>`<div class="row"><span>${books[i][0]} × ${n}</span><button data-remove="${i}">減一</button></div>`).join("")||"<p>書籃還是空的。</p>";
+}
+
+["全部","文學","生活","藝術","童書"].forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c;
+  if(c===cat)b.className="on";
+  b.onclick=()=>{cat=c;[...$("filters").children].forEach(x=>x.classList.toggle("on",x===b));render()};
+  $("filters").append(b);
+});
+
+document.addEventListener("click",e=>{
+  const {add,remove}=e.target.dataset;
+  if(add!==undefined){cart[add]=(cart[add]||0)+1;renderCart()}
+  if(remove!==undefined){if(--cart[remove]<1)delete cart[remove];renderCart()}
+});
+$("search").oninput=render;
+$("openCart").onclick=()=>$("cart").classList.add("open");
+$("closeCart").onclick=()=>$("cart").classList.remove("open");
+$("sub").onsubmit=e=>{e.preventDefault();e.target.reset();$("msg").textContent="示範頁面：尚未串接訂閱服務，Email 沒有送出。"};
+render();renderCart();
+</script>
+</body>
+</html>
