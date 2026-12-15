@@ -3,62 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>頁間書屋</title>
+<title>ROAM｜旅途中讀書</title>
 <style>
-:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2621;--muted:#756b5f;--accent:#9c3d27;--green:#2f4a3c;--line:#ddd3c2}
+:root{--bg:#f2efe7;--card:#faf9f5;--ink:#1c251f;--muted:#72786f;--accent:#d66a3a;--green:#315447;--sand:#cbbf9e;--line:#d9d8cf}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
 h1,h2,h3,.logo{font-family:"Noto Serif TC","Songti TC",PMingLiU,serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-.logo{font-size:1.5rem;font-weight:700}
-.links{display:flex;gap:18px;align-items:center}
-button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 16px}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{position:sticky;top:0;background:rgba(242,239,231,.92);border-bottom:1px solid var(--line);z-index:5;backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{font-family:Arial,sans-serif;font-size:1.12rem;font-weight:900;letter-spacing:.18em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:26px;align-items:center;font-size:.88rem;font-weight:700}
+.links>a{position:relative}
+.links>a:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--accent);transition:.2s}
+.links>a:hover:after{right:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 17px}
 button:hover,button.on{background:var(--ink);color:var(--bg)}
-.hero{background:var(--green);color:#f6f1e7;padding:80px 0}
-.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.35}
-.hero p{max-width:480px;margin:16px 0 28px;opacity:.85}
-.cta{display:inline-block;background:var(--accent);padding:10px 28px;border-radius:999px}
-section{padding:56px 0}
-h2{font-size:1.8rem;margin-bottom:20px}
+.hero{min-height:520px;display:grid;align-items:center;position:relative;overflow:hidden;background:var(--green);color:#f4f0e5}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-90px;top:-220px;border:1px solid rgba(244,240,229,.25);border-radius:50%;box-shadow:0 0 0 70px rgba(244,240,229,.025),0 0 0 140px rgba(244,240,229,.025)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:9%;bottom:-170px;background:var(--sand);border-radius:50%;opacity:.18}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:800;color:#d8cfae;margin-bottom:18px}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.98;max-width:820px;letter-spacing:-.045em}
+.hero h1 em{font-style:italic;font-weight:400;color:#d7bca2}
+.hero p{max-width:470px;margin:24px 0 30px;font-size:1.05rem;opacity:.82}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--accent);padding:12px 22px;border-radius:2px;font-weight:800;font-size:.9rem}
+.cta:after{content:"↗";font-size:1.1rem}
+section{padding:72px 0}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;margin-bottom:28px;letter-spacing:-.03em}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-input{font:inherit;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:0}
+input{font:inherit;padding:9px 16px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);min-width:0}
 .tools input{margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
-.cover{width:62%;aspect-ratio:2/3;margin:0 auto 16px;border-radius:2px 6px 6px 2px;color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:1.3rem;letter-spacing:.2em;box-shadow:inset 6px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:14px;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(28,37,31,.09)}
+.cover{width:100%;aspect-ratio:4/5;margin:0 0 18px;color:#fff;display:flex;align-items:center;justify-content:flex-end;writing-mode:vertical-rl;font-size:1.15rem;letter-spacing:.18em;padding:18px;box-shadow:inset 12px 0 rgba(0,0,0,.12)}
 .card small{color:var(--muted)}
 .card p{font-size:.9rem;margin:8px 0 14px;flex:1}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.price{font-weight:700;color:var(--accent)}
-.events li{list-style:none;display:flex;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
-.events time{font-size:1.4rem;font-weight:700;color:var(--accent);min-width:70px}
+.price{font-weight:800;color:var(--accent)}
+.events li{list-style:none;display:grid;grid-template-columns:110px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.events li:last-child{border-bottom:1px solid var(--line)}
+.events time{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:900;color:var(--accent);letter-spacing:.08em}
+.events h3{font-size:1.25rem}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
-footer{background:var(--ink);color:#e9e1d2;padding:32px 0;font-size:.9rem}
-aside{position:fixed;top:0;right:0;height:100%;width:min(340px,100%);background:var(--card);box-shadow:-6px 0 30px rgba(0,0,0,.2);padding:24px;z-index:10;transform:translateX(110%);transition:.3s;overflow:auto;visibility:hidden}
+footer{background:var(--ink);color:#e9e1d2;padding:36px 0;font-size:.82rem;letter-spacing:.04em}
+aside{position:fixed;top:0;right:0;height:100%;width:min(360px,100%);background:var(--card);box-shadow:-6px 0 30px rgba(0,0,0,.2);padding:24px;z-index:10;transform:translateX(110%);transition:.3s;overflow:auto;visibility:hidden}
 aside.open{transform:none;visibility:visible}
 aside .row{border-bottom:1px solid var(--line);padding:10px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:460px}}
+@media(max-width:600px){.wrap{padding:0 18px}.links>a{display:none}.hero h1{font-size:3.2rem}.hero{min-height:520px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:9px}.cover{font-size:.95rem}.tools input{width:100%;margin-left:0}.events li{grid-template-columns:76px 1fr}.row{align-items:flex-end}.card .row{display:grid}.card button{font-size:.75rem;padding:6px 8px}}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap">
-    <a href="#" class="logo">頁間書屋</a>
+    <a href="#" class="logo">ROAM<span>.</span></a>
     <div class="links">
-      <a href="#books">選書</a><a href="#events">活動</a><a href="#visit">來訪</a>
-      <button id="openCart">書籃 <span id="count">0</span></button>
+      <a href="#books">探索選書</a><a href="#events">聚會</a><a href="#visit">據點</a>
+      <button id="openCart">行囊 <span id="count">0</span></button>
     </div>
   </nav>
 </header>
 
 <div class="hero">
   <div class="wrap">
-    <h1>在書頁之間，<br>找一個安靜的下午</h1>
-    <p>我們是一間小小的獨立書店，用心挑選文學、生活、藝術與童書。歡迎進來坐坐。</p>
-    <a class="cta" href="#books">逛逛本月選書</a>
+    <div class="eyebrow">Independent bookshop · Taipei</div>
+    <h1>帶一本書，<br><em>去未知的地方</em></h1>
+    <p>為旅途中、換季時、還在尋路的我們，挑選文學、生活、藝術與童書。</p>
+    <a class="cta" href="#books">探索本月行囊</a>
   </div>
 </div>
 
