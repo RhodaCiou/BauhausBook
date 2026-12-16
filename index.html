@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FORME｜包浩斯書店</title>
+<title>FORME | Bauhaus Bookstore</title>
 <style>
 :root{--bg:#171a22;--surface:#20232d;--ink:#f1eddf;--muted:#aaa8a0;--red:#d23b32;--yellow:#e6c744;--blue:#3154a5;--cream:#eee8d4;--line:#424651}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue","Yu Gothic","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica","Helvetica Neue","Arial",sans-serif;line-height:1.6}
 h1,h2,h3,.logo{font-weight:900}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:auto;padding:0 32px}
@@ -78,10 +78,10 @@ aside .row{border-bottom:2px solid var(--line);padding:10px 0}
 <body>
 <header>
   <nav class="wrap">
-    <a href="#" class="logo"><span class="logo-mark"></span>FORME / 書屋</a>
+    <a href="#" class="logo"><span class="logo-mark"></span>FORME / BOOKSHOP</a>
     <div class="links">
-      <a href="#books">選書</a><a href="#events">活動</a><a href="#visit">據點</a>
-      <button id="openCart">書籃 <span id="count">0</span></button>
+      <a href="#books">Books</a><a href="#events">Events</a><a href="#visit">Visit</a>
+      <button id="openCart">Cart <span id="count">0</span></button>
     </div>
   </nav>
 </header>
@@ -95,90 +95,90 @@ aside .row{border-bottom:2px solid var(--line);padding:10px 0}
   </div>
   <div class="wrap">
     <div class="eyebrow">BOOKS / ART / LIFE</div>
-    <h1>讀書，<br><span>就是形</span></h1>
-    <p>以幾何的秩序，排列文字與色彩。文學、生活、藝術與童書，在此構成你的日常。</p>
-    <a class="cta" href="#books">瀏覽選書</a>
+    <h1>Read,<br><span>Shape the World</span></h1>
+    <p>Geometric order brings words and color together. Literature, lifestyle, art, and children's books shape your everyday life.</p>
+    <a class="cta" href="#books">Browse Books</a>
   </div>
 </div>
 
 <main class="wrap">
   <section id="books">
-    <h2>本月選書</h2>
+    <h2>Books of the Month</h2>
     <div class="tools">
       <div id="filters" class="tools" style="margin:0"></div>
-      <input id="search" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
+      <input id="search" type="search" placeholder="Search title or author" aria-label="Search title or author">
     </div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section id="events">
-    <h2>近期活動</h2>
+    <h2>Upcoming Events</h2>
     <ul class="events">
-      <li><time>12/12</time><div><h3>週六讀書會：冬日散文</h3><small>14:00–16:00・名額 12 人</small></div></li>
-      <li><time>12/19</time><div><h3>親子故事時間</h3><small>10:30–11:30・免費參加</small></div></li>
-      <li><time>12/26</time><div><h3>手工書裝幀工作坊</h3><small>13:30–17:00・材料費 NT$600</small></div></li>
+      <li><time>12/12</time><div><h3>Saturday Reading Group: Winter Essays</h3><small>14:00–16:00 · 12 seats</small></div></li>
+      <li><time>12/19</time><div><h3>Family Story Time</h3><small>10:30–11:30 · Free admission</small></div></li>
+      <li><time>12/26</time><div><h3>Handmade Bookbinding Workshop</h3><small>13:30–17:00 · Materials NT$600</small></div></li>
     </ul>
   </section>
 
   <section id="visit" class="info">
     <div>
-      <h2>營業資訊</h2>
-      <p>週二至週日 11:00–20:00（週一公休）<br>地址：（請填入店址）<br>電話：（請填入電話）<br>Email：hello@example.com</p>
+      <h2>Store Information</h2>
+      <p>Tuesday–Sunday, 11:00–20:00 (closed Monday)<br>Address: (Please enter store address)<br>Phone: (Please enter phone number)<br>Email: hello@example.com</p>
     </div>
     <div>
-      <h2>書店通訊</h2>
-      <p>每月一封信，分享新書與活動。</p>
+      <h2>Bookshop Newsletter</h2>
+      <p>A monthly letter featuring new books and events.</p>
       <form id="sub" class="tools" style="margin-top:12px">
-        <input type="email" required placeholder="你的 Email" aria-label="你的 Email">
-        <button>訂閱</button>
+        <input type="email" required placeholder="Your Email" aria-label="Your Email">
+        <button>Subscribe</button>
       </form>
       <p id="msg" role="status"></p>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 FORME 書屋・本頁為示範網站</div></footer>
+<footer><div class="wrap">© 2026 FORME Bookshop · Demo website</div></footer>
 
-<aside id="cart" aria-label="書籃">
-  <div class="row"><h2 style="margin:0">你的書籃</h2><button id="closeCart">關閉</button></div>
+<aside id="cart" aria-label="Shopping cart">
+  <div class="row"><h2 style="margin:0">Your Cart</h2><button id="closeCart">Close</button></div>
   <div id="items"></div>
-  <h3 style="margin-top:20px">合計 <span class="price" id="total"></span></h3>
+  <h3 style="margin-top:20px">Total <span class="price" id="total"></span></h3>
 </aside>
 
 <script>
 const books=[
- ["海風寄來的信","林予安","文學",360,"#39443d","一座港邊小鎮，三代人沒說出口的話。"],
- ["巷口的第七盞燈","陳牧之","文學",320,"#242925","十二篇關於城市夜晚的短篇故事。"],
- ["慢火廚房","許青禾","生活",420,"#8b6948","跟著節氣做菜，重新認識日常滋味。"],
- ["陽台上的小森林","周以晴","生活",380,"#465249","給租屋族的植栽入門指南。"],
- ["看見顏色","黃知遠","藝術",480,"#9a8060","從一抹朱開始，練習觀察世界。"],
- ["紙上建築","吳承光","藝術",550,"#303631","用線條與摺紙理解空間之美。"],
- ["小雲朵找朋友","蔡米米","童書",280,"#4b514a","一朵害羞的雲，學著說出「你好」。"],
- ["月亮麵包店","何小滿","童書",300,"#353d36","只在滿月夜晚開門的神奇麵包店。"]
+ ["Letters from the Sea Breeze","Lin Yu-an","Literature",360,"#39443d","Three generations in a harbor town struggle to say the words left unsaid."],
+ ["The Seventh Lamp at the Alley","Chen Mu-chih","Literature",320,"#242925","Twelve short stories about the hidden life of the city at night."],
+ ["Slow-Fire Kitchen","Hsu Ching-ho","Lifestyle",420,"#8b6948","Cook with the seasons and rediscover the flavors of everyday life."],
+ ["The Little Forest on the Balcony","Chou I-ching","Lifestyle",380,"#465249","A practical guide to indoor plants for renters."],
+ ["Seeing Color","Huang Chih-yuan","Art",480,"#9a8060","Begin with a touch of red and learn to observe the world with care."],
+ ["Architecture on Paper","Wu Cheng-kuang","Art",550,"#303631","Understand the beauty of space through lines and folding."],
+ ["Little Cloud Makes a Friend","Tsai Mimi","Children",280,"#4b514a","A shy cloud learns how to say hello."],
+ ["The Moonlight Bakery","Ho Hsiao-man","Children",300,"#353d36","A magical bakery that opens only on moonlit nights."]
 ];
 const $=id=>document.getElementById(id);
 const cart={};
-let cat="全部";
+let cat="All";
 
 function render(){
   const q=$("search").value.trim();
-  const list=books.map((b,i)=>[b,i]).filter(([b])=>(cat==="全部"||b[2]===cat)&&(b[0]+b[1]).includes(q));
+  const list=books.map((b,i)=>[b,i]).filter(([b])=>(cat==="All"||b[2]===cat)&&(b[0]+b[1]).toLowerCase().includes(q.toLowerCase()));
   $("grid").innerHTML=list.map(([[t,a,c,p,color,d],i])=>`
     <article class="card">
       <div class="cover p${(i%4)+1}"><span>${t}</span></div>
       <h3>${t}</h3><small>${a}・${c}</small><p>${d}</p>
-      <div class="row"><span class="price">NT$${p}</span><button data-add="${i}">加入書籃</button></div>
-    </article>`).join("")||"<p>找不到符合的書，換個關鍵字試試。</p>";
+      <div class="row"><span class="price">NT$${p}</span><button data-add="${i}">Add to Cart</button></div>
+    </article>`).join("")||"<p>No matching books found. Try another keyword.</p>";
 }
 
 function renderCart(){
   const e=Object.entries(cart);
   $("count").textContent=e.reduce((s,[,n])=>s+n,0);
   $("total").textContent="NT$"+e.reduce((s,[i,n])=>s+books[i][3]*n,0);
-  $("items").innerHTML=e.map(([i,n])=>`<div class="row"><span>${books[i][0]} × ${n}</span><button data-remove="${i}">減一</button></div>`).join("")||"<p>書籃還是空的。</p>";
+  $("items").innerHTML=e.map(([i,n])=>`<div class="row"><span>${books[i][0]} × ${n}</span><button data-remove="${i}">Remove One</button></div>`).join("")||"<p>Your cart is empty.</p>";
 }
 
-["全部","文學","生活","藝術","童書"].forEach(c=>{
+["All","Literature","Lifestyle","Art","Children"].forEach(c=>{
   const b=document.createElement("button");
   b.textContent=c;
   if(c===cat)b.className="on";
@@ -194,7 +194,7 @@ document.addEventListener("click",e=>{
 $("search").oninput=render;
 $("openCart").onclick=()=>$("cart").classList.add("open");
 $("closeCart").onclick=()=>$("cart").classList.remove("open");
-$("sub").onsubmit=e=>{e.preventDefault();e.target.reset();$("msg").textContent="示範頁面：尚未串接訂閱服務，Email 沒有送出。"};
+$("sub").onsubmit=e=>{e.preventDefault();e.target.reset();$("msg").textContent="Demo page: subscription service is not connected. Your email was not sent."};
 render();renderCart();
 </script>
 </body>
